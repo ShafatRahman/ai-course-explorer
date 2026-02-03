@@ -1,0 +1,60 @@
+# Dockerfile for Fly.io deployment
+# Runs both FastAPI backend and Streamlit frontend
+# Optimized for smaller image size (no scraping dependencies)
+
+FROM python:3.11-slim
+
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    # Pre-set the transformers cache directory
+    TRANSFORMERS_CACHE=/app/.cache/huggingface \
+    HF_HOME=/app/.cache/huggingface \
+    SENTENCE_TRANSFORMERS_HOME=/app/.cache/sentence-transformers
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies (minimal)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    supervisor \
+    curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get clean
+
+# Copy production requirements (no playwright, no testing)
+COPY requirements-prod.txt .
+
+# Install PyTorch CPU-only first (smaller than default)
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements-prod.txt \
+    && rm -rf /root/.cache/pip \
+    && find /usr/local -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
+
+# Copy application code
+COPY backend/ ./backend/
+COPY frontend/ ./frontend/
+COPY data/ ./data/
+COPY app.py .
+COPY supervisord.conf .
+
+# Create supervisor config directory
+RUN mkdir -p /etc/supervisor/conf.d
+COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+
+# Create logs directory
+RUN mkdir -p /app/logs
+
+# Expose ports
+EXPOSE 8000 8501
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+# Run supervisor to manage both processes
+CMD ["supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]

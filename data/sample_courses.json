@@ -1,0 +1,102 @@
+[
+  {
+    "course_code": "CSCI0150",
+    "title": "Introduction to Object-Oriented Programming and Computer Science",
+    "instructor": "John Googler",
+    "meeting_times": "MWF 10:00-10:50am",
+    "prerequisites": null,
+    "department": "CSCI",
+    "description": "Introduces fundamental programming concepts using Java. Topics include data types, control structures, objects, classes, inheritance, and polymorphism. Emphasizes software development practices including testing and debugging.",
+    "source": "CAB"
+  },
+  {
+    "course_code": "CSCI0170",
+    "title": "Computer Science: An Integrated Introduction",
+    "instructor": "Shriram Krishnamurthi",
+    "meeting_times": "MWF 11:00-11:50am",
+    "prerequisites": null,
+    "department": "CSCI",
+    "description": "An introduction to computer science that focuses on design, programming, and reasoning. Covers functional programming, data structures, algorithms, and software engineering principles.",
+    "source": "CAB"
+  },
+  {
+    "course_code": "CSCI0200",
+    "title": "Program Design with Data Structures and Algorithms",
+    "instructor": "Philip Klein",
+    "meeting_times": "TTh 2:30-3:50pm",
+    "prerequisites": "CSCI 0150 or CSCI 0170 or CSCI 0190",
+    "department": "CSCI",
+    "description": "Covers data structures and algorithms fundamental to computer science. Topics include lists, trees, graphs, sorting, searching, and algorithm analysis.",
+    "source": "Both"
+  },
+  {
+    "course_code": "CSCI0320",
+    "title": "Introduction to Software Engineering",
+    "instructor": "Tim Nelson",
+    "meeting_times": "MWF 2:00-2:50pm",
+    "prerequisites": "CSCI 0200",
+    "department": "CSCI",
+    "description": "Introduces software engineering principles and practices. Covers design patterns, testing, version control, and team-based development.",
+    "source": "CAB"
+  },
+  {
+    "course_code": "CSCI1410",
+    "title": "Artificial Intelligence",
+    "instructor": "George Konidaris",
+    "meeting_times": "TTh 10:30-11:50am",
+    "prerequisites": "CSCI 0200 and CSCI 0220",
+    "department": "CSCI",
+    "description": "Introduction to artificial intelligence. Topics include search, game playing, knowledge representation, reasoning, planning, machine learning, and natural language processing.",
+    "source": "Both"
+  },
+  {
+    "course_code": "CSCI1420",
+    "title": "Machine Learning",
+    "instructor": "Chen Sun",
+    "meeting_times": "TTh 1:00-2:20pm",
+    "prerequisites": "CSCI 0200, MATH 0520 or MATH 0540, and APMA 1650 or CSCI 1450",
+    "department": "CSCI",
+    "description": "Covers machine learning algorithms and theory. Topics include supervised learning, unsupervised learning, neural networks, deep learning, and reinforcement learning.",
+    "source": "CAB"
+  },
+  {
+    "course_code": "APMA2680",
+    "title": "Scientific Computing",
+    "instructor": "David Gottlieb",
+    "meeting_times": "TTh 9:00-10:20am",
+    "prerequisites": "APMA 0360 or equivalent",
+    "department": "APMA",
+    "description": "Numerical methods for scientific computing. Topics include numerical linear algebra, differential equations, optimization, and high-performance computing.",
+    "source": "Both"
+  },
+  {
+    "course_code": "PHIL0990",
+    "title": "Metaphysics",
+    "instructor": "Janice Dowell",
+    "meeting_times": "MWF 1:00-1:50pm",
+    "prerequisites": "One prior philosophy course recommended",
+    "department": "PHIL",
+    "description": "Examines fundamental questions about the nature of reality. Topics include the nature of existence, identity, time, causation, and free will.",
+    "source": "Bulletin"
+  },
+  {
+    "course_code": "PHIL1710",
+    "title": "Philosophy of Mind",
+    "instructor": "Paul Guyer",
+    "meeting_times": "TTh 2:30-3:50pm",
+    "prerequisites": null,
+    "department": "PHIL",
+    "description": "Explores philosophical questions about the nature of mind, consciousness, and mental states. Examines dualism, physicalism, functionalism, and embodied cognition.",
+    "source": "Bulletin"
+  },
+  {
+    "course_code": "DATA1030",
+    "title": "Hands-On Data Science",
+    "instructor": "Samuel Watson",
+    "meeting_times": "F 3:00-5:30pm",
+    "prerequisites": "Programming experience required",
+    "department": "DATA",
+    "description": "A project-based introduction to data science. Covers data wrangling, visualization, statistical modeling, and machine learning using Python and modern data science tools.",
+    "source": "CAB"
+  }
+]

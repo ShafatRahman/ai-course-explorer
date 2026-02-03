@@ -1,0 +1,32 @@
+# Production requirements (no scraping, no testing)
+# Used by Dockerfile.fly for smaller image
+
+# Core web framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0.0
+
+# Web requests (for API calls, not scraping)
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+
+# ML/AI - Core only
+sentence-transformers>=2.2.0
+faiss-cpu>=1.7.4
+numpy>=1.24.0
+rank-bm25>=0.2.2
+
+# Frontend
+streamlit>=1.28.0
+
+# LangChain - minimal set
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-ollama>=0.2.0
+langchain-openai>=0.2.0
+
+# Optional: OpenAI support
+openai>=1.0.0
+
+# Utilities
+python-dotenv>=1.0.0
